@@ -18,6 +18,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -33,7 +34,6 @@ import java.util.function.Supplier;
 public class FruitingLeaves extends LeavesBlock implements BonemealableBlock, Flammable {
     public static final int MAX_AGE = 4;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_4;
-    public static final MapCodec<FruitingLeaves> CODEC = null;
     public final Supplier<Item> fruit;
 
     public FruitingLeaves(BlockBehaviour.Properties properties, Supplier<Item> fruitSupplier) {
@@ -48,10 +48,6 @@ public class FruitingLeaves extends LeavesBlock implements BonemealableBlock, Fl
 
     public FruitingLeaves(BlockBehaviour.Properties properties) {
         this(properties, ModItems.AVOCADO);
-    }
-
-    public MapCodec<FruitingLeaves> codec() {
-        return CODEC;
     }
 
     @Override

@@ -4,6 +4,7 @@ import com.baisylia.culturaldelights.CulturalDelights;
 import com.baisylia.culturaldelights.block.custom.*;
 import com.baisylia.culturaldelights.integration.supplementaries.SupplementariesCompat;
 import com.baisylia.culturaldelights.item.ModItems;
+import com.baisylia.culturaldelights.refabricated.CulturalDelightsRefabricated;
 import com.baisylia.culturaldelights.world.feature.tree.AvocadoPitGrower;
 import com.baisylia.culturaldelights.world.feature.tree.AvocadoTreeGrower;
 import com.baisylia.culturaldelights.world.feature.tree.LemonTreeGrower;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import com.baisylia.culturaldelights.refabricated.loader.ModList;
+import net.minecraft.world.level.storage.loot.LootTable;
 import vectorwing.farmersdelight.refabricated.ItemAbility;
 import cc.cassian.asphodel.util.deferred_registry.DeferredBlock;
 import cc.cassian.asphodel.util.deferred_registry.DeferredItem;
@@ -39,6 +41,8 @@ import static vectorwing.farmersdelight.common.registry.ModBlocks.APPLE_PIE;
 import static vectorwing.farmersdelight.common.registry.ModBlocks.CARROT_CRATE;
 
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 import java.util.function.Function;
 
 public class ModBlocks {
@@ -114,7 +118,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> BEANSTALK_WALL_SIGN = registerBlockWithoutBlockItem("beanstalk_wall_sign",
             (p) -> new WallSignBlock(ModWoodTypes.BEANSTALK, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
                     .forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F)
-//                    .overrideLootTable(BEANSTALK_SIGN.get().getLootTable())
+                    .overrideLootTable(getLootTableResourceKey("blocks/beanstalk_sign"))
                     .ignitedByLava());
     public static final DeferredBlock<Block> BEANSTALK_HANGING_SIGN = registerBlockWithoutBlockItem("beanstalk_hanging_sign",
             (p) -> new CeilingHangingSignBlock(ModWoodTypes.BEANSTALK, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -122,7 +126,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> BEANSTALK_WALL_HANGING_SIGN = registerBlockWithoutBlockItem("beanstalk_wall_hanging_sign",
             (p) -> new WallHangingSignBlock(ModWoodTypes.BEANSTALK, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
                     .forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F)
-//                    .overrideLootTable(BEANSTALK_HANGING_SIGN.get().getLootTable())
+                    .overrideLootTable(getLootTableResourceKey("blocks/beanstalk_hanging_sign"))
                     .ignitedByLava());
 
     public static final DeferredBlock<Block> BEANSTALK_CABINET = registerBlock("beanstalk_cabinet",
@@ -443,6 +447,10 @@ public class ModBlocks {
                 }
             }, new Item.Properties().useBlockDescriptionPrefix());
         }
+    }
+
+    private static Optional<ResourceKey<LootTable>> getLootTableResourceKey(String path) {
+        return Optional.of(ResourceKey.create(Registries.LOOT_TABLE, CulturalDelightsRefabricated.id(path)));
     }
 
     public static void register() {

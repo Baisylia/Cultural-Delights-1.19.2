@@ -2,7 +2,7 @@
   "type": "culturaldelights:baking",
   "cooktime": 600,
   "ingredients": [
-    "farmersdelight:dough",
+    "farmersdelight:wheat_dough",
     "farmersdelight:tomato_sauce",
     "farmersdelight:beef_patty",
     "minecraft:brown_mushroom",
