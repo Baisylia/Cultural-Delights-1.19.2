@@ -4,6 +4,7 @@ import com.baisylia.culturaldelights.CulturalDelights;
 import com.baisylia.culturaldelights.block.ModBlocks;
 import com.baisylia.culturaldelights.item.custom.BucketFoodItem;
 import com.baisylia.culturaldelights.item.custom.MarshmallowOnAStickItem;
+import com.baisylia.culturaldelights.refabricated.CulturalDelightsRefabricated;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -338,5 +339,6 @@ public class ModItems {
 
     public static void register() {
         ITEMS.register();
+        CulturalDelightsRefabricated.addCompostables();
     }
 }
