@@ -1,3 +1,3 @@
 ### Fixed
 
-- Corn not growing.
+- Falling leaf tinting.
