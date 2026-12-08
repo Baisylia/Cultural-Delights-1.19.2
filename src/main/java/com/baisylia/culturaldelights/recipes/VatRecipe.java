@@ -6,6 +6,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -155,7 +156,7 @@ public class VatRecipe implements Recipe<RecipeWrapper> {
                 VatRecipe::getOutput,
                 Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.collection(NonNullList::createWithCapacity)),
                 VatRecipe::getIngredients,
-                ByteBufCodecs.fromCodec(VatTemperature.CODEC),
+                ByteBufCodecs.fromCodec(VatTemperature.CODEC, NbtAccounter::defaultQuota),
                 VatRecipe::getTemperature,
                 Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
                 VatRecipe::getContainer,

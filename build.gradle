@@ -79,8 +79,8 @@ repositories {
 
 dependencies {
     // Farmer's Delight
-    compileOnly "maven.modrinth:farmers-delight-refabricated:${farmers_delight_version}"
-    runtimeOnly "maven.modrinth:farmers-delight-refabricated:${farmers_delight_version}"
+    compileOnly "vectorwing:FarmersDelight:${farmers_delight_version}+refabricated"
+    runtimeOnly "vectorwing:FarmersDelight:${farmers_delight_version}+refabricated"
 
     // Supplementaries
     compileOnly "maven.modrinth:supplementaries:${supplementaries_version}"
@@ -107,9 +107,9 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    implementation "maven.modrinth:modmenu:21.0.0"
-    implementation("cc.cassian.asphodel:asphodel-api-fabric:1.1.3+${minecraft_version}")
-    include("cc.cassian.asphodel:asphodel-api-fabric:1.1.3+${minecraft_version}")
+    implementation "maven.modrinth:modmenu:22.0.0-alpha.8"
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:1.4.3+${minecraft_version}")
+    include("cc.cassian.asphodel:asphodel-api-fabric:1.4.3+${minecraft_version}")
 }
 
 

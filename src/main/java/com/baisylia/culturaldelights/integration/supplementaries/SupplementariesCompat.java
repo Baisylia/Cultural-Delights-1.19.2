@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -69,9 +69,9 @@ public class SupplementariesCompat {
             CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, pos, stack);
         }
         level.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
-        SoundType sound = SoundType.WOOD;
-        level.playSound(player, pos, sound.getPlaceSound(), SoundSource.BLOCKS,
-                (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+        var sound = level.registryAccess().get(BlockSoundSets.WOOD).get().value();
+        level.playSound(player, pos, sound.placeSound().get(), SoundSource.BLOCKS,
+                (sound.volume() + 1.0F) / 2.0F, sound.pitch() * 0.8F);
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }

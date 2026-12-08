@@ -1,8 +1,10 @@
 package com.baisylia.culturaldelights.integration.rrv.recipe;
 
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.builtin.campfire.CampfireClientRecipe;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import com.baisylia.culturaldelights.CulturalDelights;
+import com.baisylia.culturaldelights.refabricated.mixin.CampfireClientRecipeMixin;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -19,9 +21,9 @@ public class MarshmallowCookingClientRecipe extends CampfireClientRecipe {
         super((new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), new CampfireCookingRecipe(null, null, Ingredient.of(input), new ItemStackTemplate(output), 0, cookingTime))));
     }
 
-    @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext widgets) {
-        super.bindSlots(widgets);
-        widgets.addAdditionalStackModifier(1, (itemStack, list) -> list.add(Component.translatable("emi.culturaldelights.marshmallow_on_a_stick.help")));
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
+        CampfireClientRecipeMixin that = (CampfireClientRecipeMixin) this;
+        slotDefinition.addItemSlot(that.getInput(), 3, 4);
+        slotDefinition.addItemSlot(that.getResult(), 60, 4).addAdditionalStackModifier((itemStack, list) -> list.add(Component.translatable("emi.culturaldelights.marshmallow_on_a_stick.help")));
     }
 }

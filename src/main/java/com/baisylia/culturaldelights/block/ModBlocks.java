@@ -21,6 +21,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -50,7 +51,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> VAT = registerBlock("vat",
 			VatBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
-                    .strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.METAL), false, 0);
+                    .strength(5.0f, 6.0f).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL), false, 0);
 
     public static final DeferredBlock<Block> AGAVE = registerBlock("agave",
             (p) -> new WildCropBlock(MobEffects.NAUSEA, 6, p),
@@ -78,19 +79,19 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> BEANSTALK = registerBlock("beanstalk",
 			BeanstalkBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
-                    .strength(1.0F).sound(SoundType.STEM).pushReaction(PushReaction.POPPED), false, 0);
+                    .strength(1.0F).sound(BlockSoundSets.STEM).pushReaction(PushReaction.POPPED), false, 0);
 
     public static final DeferredBlock<Block> BEANSTALK_LEAF = registerBlock("beanstalk_leaf",
 			BeanstalkLeafBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
-                    .noOcclusion().strength(0.2F).sound(SoundType.BIG_DRIPLEAF).pushReaction(PushReaction.POPPED), false, 0);
+                    .noOcclusion().strength(0.2F).sound(BlockSoundSets.BIG_DRIPLEAF).pushReaction(PushReaction.POPPED), false, 0);
 
     public static final DeferredBlock<Block> MAGIC_BEANS = registerBlock("magic_beans",
 			MagicBeansBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
-                    .noCollision().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED), false, 0);
+                    .noCollision().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED), false, 0);
 
     public static final DeferredBlock<Block> STRIPPED_BEANSTALK = registerBlock("stripped_beanstalk",
 			StrippedBeanstalkBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
-                    .instrument(NoteBlockInstrument.BASS).strength(1.0F).sound(SoundType.STEM).ignitedByLava(), false, 0);
+                    .instrument(NoteBlockInstrument.BASS).strength(1.0F).sound(BlockSoundSets.STEM).ignitedByLava(), false, 0);
 
     public static final DeferredBlock<Block> BEANSTALK_PLANKS = registerBlock("beanstalk_planks",
             Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_LIGHT_GREEN), false, 0);
@@ -237,50 +238,50 @@ public class ModBlocks {
 			CornBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).noOcclusion());
 
     public static final DeferredBlock<Block> BEANS = registerBlockWithoutBlockItem("beans",
-			BeansBlock::new, BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP).noOcclusion());
+			BeansBlock::new, BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).noOcclusion());
 
     public static final DeferredBlock<Block> ROPE_BEANS = registerBlockWithoutBlockItem("rope_beans",
             (p) -> ModList.get().isLoaded("supplementaries")
                     ? SupplementariesCompat.makeRopeBeans(p)
-                    : new BeansBlock(p), BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP).noOcclusion());
+                    : new BeansBlock(p), BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).noOcclusion());
 
     public static final DeferredBlock<Block> STICK_BEANS = registerBlockWithoutBlockItem("stick_beans",
             (p) -> ModList.get().isLoaded("supplementaries")
                     ? SupplementariesCompat.makeStickBeans(p)
-                    : new BeansBlock(p), BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP).noOcclusion());
+                    : new BeansBlock(p), BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).noOcclusion());
 
     public static final DeferredBlock<Block> BUDDING_BEANS = registerBlockWithoutBlockItem("budding_beans",
-			BuddingBeansBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED).noOcclusion());
+			BuddingBeansBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED).noOcclusion());
 
     public static final DeferredBlock<Block> AVOCADO_CRATE = registerBlock("avocado_crate",
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD), false, 0);
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD), false, 0);
 
     public static final DeferredBlock<Block> CUCUMBER_CRATE = registerBlock("cucumber_crate",
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD), false, 0);
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD), false, 0);
 
     public static final DeferredBlock<Block> PICKLE_CRATE = registerBlock("pickle_crate",
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD), false, 0);
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD), false, 0);
 
     public static final DeferredBlock<Block> CORN_COB_CRATE = registerBlock("corn_cob_crate",
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD), false, 0);
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD), false, 0);
 
     public static final DeferredBlock<Block> EGGPLANT_CRATE = registerBlock("eggplant_crate",
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD), false, 0);
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD), false, 0);
 
     public static final DeferredBlock<Block> WHITE_EGGPLANT_CRATE = registerBlock("white_eggplant_crate",
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD), false, 0);
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD), false, 0);
 
     public static final DeferredBlock<Block> BEAN_CRATE = registerBlock("bean_crate",
-            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD), false, 0);
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD), false, 0);
 
     public static final DeferredBlock<Block> BEAN_BAG = registerBlock("bean_bag",
             Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()), false, 0);
 
     public static final DeferredBlock<Block> EXOTIC_ROLL_MEDLEY = registerBlock("exotic_roll_medley",
-			ExoticRollMedleyBlock::new, BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F).mapColor(MapColor.WOOD).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED).noOcclusion(), ModBlocks::feastItem);
+			ExoticRollMedleyBlock::new, BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F).mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED).noOcclusion(), ModBlocks::feastItem);
 
     public static final DeferredBlock<Block> EGGPLANT_PARMESAN_BLOCK = registerBlock("eggplant_parmesan_block",
-            (p) -> new EggplantFeastBlock(p, ModItems.EGGPLANT_PARMESAN, true), BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F).mapColor(MapColor.WOOD).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED).noOcclusion(), ModBlocks::feastItem);
+            (p) -> new EggplantFeastBlock(p, ModItems.EGGPLANT_PARMESAN, true), BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F).mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED).noOcclusion(), ModBlocks::feastItem);
 
     public static final DeferredBlock<Block> CHEESE_BLOCK = registerBlock("cheese_block",
             Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_WART_BLOCK), false, 0);
@@ -405,7 +406,7 @@ public class ModBlocks {
 			SaltSpikeBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.POINTED_DRIPSTONE)
                     .offsetType(BlockBehaviour.OffsetType.NONE)
                     .noOcclusion()
-                    .sound(SoundType.POINTED_DRIPSTONE)
+                    .sound(BlockSoundSets.POINTED_DRIPSTONE)
                     .strength(1.5F, 3.0F)
                     .pushReaction(PushReaction.POPPED), false, 0);
 

@@ -1,12 +1,12 @@
 package com.baisylia.culturaldelights.integration.rrv.recipe;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.baisylia.culturaldelights.integration.rrv.type.VatClientRecipeType;
 import com.baisylia.culturaldelights.recipes.VatRecipe;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -33,13 +33,23 @@ public class VatClientRecipe extends AbstractVatClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext builder) {
-        for (int i = 0; i < ingredients.size(); i++) {
-            builder.bindSlot(i, ingredients.get(i));
+    public void addSlots(SlotPlacementDefinition builder) {
+        int[][] positions = {
+                {20, 3}, {38, 3},
+                {20, 21}, {38, 21},
+                {20, 39}, {38, 39}
+        };
+        for (int i = 0; i < ingredients.size() && i < positions.length; i++) {
+            builder.addItemSlot(positions[i][0], positions[i][1])
+                    .bindSlot(ingredients.get(i));
         }
+        builder.addItemSlot(96, 10)
+                .bindSlot(result);
 
-        builder.bindSlot(6, container);
-        builder.bindSlot(7, result);
+        if (!container.isEmpty()) {
+            builder.addItemSlot(96, 39)
+                    .bindSlot(container);
+        }
     }
 
     @Override
@@ -57,7 +67,7 @@ public class VatClientRecipe extends AbstractVatClientRecipe {
         };
 
         Rect2i rectangle = new Rect2i(3, 8, 12, 46);
-        context.guiGraphics().blit(RenderPipelines.GUI_TEXTURED, AbstractVatClientRecipe.TEXTURE, rectangle.getX(), rectangle.getY(), 126 + xOffset, 20, rectangle.getWidth(), rectangle.getHeight(), 256, 256);
+        context.guiGraphics().blit(GuiPipeline.TEXTURED, AbstractVatClientRecipe.TEXTURE, rectangle.getX(), rectangle.getY(), 126 + xOffset, 20, rectangle.getWidth(), rectangle.getHeight(), 256, 256);
         context.setTooltip(Component.translatable("container.culturaldelights.vat." + temperature.getSerializedName()), rectangle);
     }
 }

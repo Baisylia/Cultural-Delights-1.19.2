@@ -5,8 +5,10 @@ import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 
+import java.util.Optional;
+
 public class LeavesBlock extends net.minecraft.world.level.block.UntintedParticleLeavesBlock implements Flammable {
 	public LeavesBlock(Properties properties) {
-		super(0.01f, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xff70922d), AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+		super(0.01f, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xff70922d), Optional.empty(), properties);
 	}
 }

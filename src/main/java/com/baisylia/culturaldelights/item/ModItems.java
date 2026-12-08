@@ -6,6 +6,8 @@ import com.baisylia.culturaldelights.item.custom.BucketFoodItem;
 import com.baisylia.culturaldelights.item.custom.MarshmallowOnAStickItem;
 import net.minecraft.core.Direction;
 import com.baisylia.culturaldelights.refabricated.CulturalDelightsRefabricated;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.data.DispenseBehaviors;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -334,9 +336,9 @@ public class ModItems {
     public static final DeferredItem<Item> BEANSTALK_HANGING_SIGN = ITEMS.register("beanstalk_hanging_sign",
             (p -> new HangingSignItem(ModBlocks.BEANSTALK_HANGING_SIGN.get(), ModBlocks.BEANSTALK_WALL_HANGING_SIGN.get(), p)), new Item.Properties().useBlockDescriptionPrefix().stacksTo(16));
     public static final DeferredItem<Item> BEANSTALK_RAFT = ITEMS.register("beanstalk_raft",
-            (p -> new BoatItem(ModBoatTypes.BEANSTALK, p)), new Item.Properties().stacksTo(1));
+            (BoatItem::new), new Item.Properties().spawns(ModBoatTypes.BEANSTALK).dispensed(DispenseBehaviorIds.BOAT).stacksTo(1));
     public static final DeferredItem<Item> BEANSTALK_CHEST_RAFT = ITEMS.register("beanstalk_chest_raft",
-            (p -> new BoatItem(ModBoatTypes.BEANSTALK_CHEST_RAFT, p)), new Item.Properties().stacksTo(1));
+            (BoatItem::new), new Item.Properties().spawns(ModBoatTypes.BEANSTALK_CHEST_RAFT).dispensed(DispenseBehaviorIds.BOAT).stacksTo(1));
 
     public static void register() {
         ITEMS.register();

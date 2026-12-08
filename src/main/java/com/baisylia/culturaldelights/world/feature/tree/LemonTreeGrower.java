@@ -10,7 +10,6 @@ import java.util.Optional;
 
 public class LemonTreeGrower {
     public static final TreeGrower LEMON_TREE_GROWER = new TreeGrower(
-            CulturalDelights.MOD_ID + ":lemon",
             WeightedList.of(ModConfiguredFeatures.LEMON_KEY),
             WeightedList.of(),
             WeightedList.of(),

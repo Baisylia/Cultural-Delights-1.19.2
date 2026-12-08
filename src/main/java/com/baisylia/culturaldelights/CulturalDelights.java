@@ -22,8 +22,9 @@ import com.mojang.logging.LogUtils;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.network.chat.Component;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -90,8 +91,7 @@ public class CulturalDelights implements ModInitializer {
     }
 
     public static void registerDispenserBehaviors() {
-        DispenserBlock.registerBehavior(ModItems.BEANSTALK_RAFT.get(), new BoatDispenseItemBehavior(ModBoatTypes.BEANSTALK));
-        DispenserBlock.registerBehavior(ModItems.BEANSTALK_CHEST_RAFT.get(), new BoatDispenseItemBehavior(ModBoatTypes.BEANSTALK_CHEST_RAFT));
+
     }
 
     private void setup() {
@@ -134,8 +134,8 @@ public class CulturalDelights implements ModInitializer {
     public static class ClientModEvents {
 
         public static void registerScreens() {
-            MenuScreens.register(ModMenuTypes.VAT_MENU.get(), VatScreen::new);
-            MenuScreens.register(ModMenuTypes.OVEN_MENU.get(), OvenScreen::new);
+            MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenuTypes.VAT_MENU.get(), VatScreen::new);
+            MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenuTypes.OVEN_MENU.get(), OvenScreen::new);
         }
 
 

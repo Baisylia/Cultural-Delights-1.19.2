@@ -21,24 +21,6 @@ public class VatClientRecipeType extends AbstractVatClientRecipeType {
 	}
 
 	@Override
-	public void placeSlots(RecipeViewMenu.SlotDefinition builder) {
-		int x1 = 17;
-		int x2 = x1+18;
-		int x3 = 93;
-		int y1 = 4;
-		int y2 = y1+18;
-		int y3 = y2+18;
-		builder.addItemSlot(0, x1, y1);
-		builder.addItemSlot(1, x2, y1);
-		builder.addItemSlot(2, x1, y2);
-		builder.addItemSlot(3, x2, y2);
-		builder.addItemSlot(4, x1, y3);
-		builder.addItemSlot(5, x2, y3);
-		builder.addItemSlot(6, x3, y3);
-		builder.addItemSlot(7, x3, 9);
-	}
-
-	@Override
 	public Identifier getId() {
 		return CulturalDelightsRefabricated.id("aging");
 	}

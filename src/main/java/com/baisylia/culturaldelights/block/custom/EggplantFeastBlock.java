@@ -46,7 +46,7 @@ public class EggplantFeastBlock extends FeastBlock {
             if (level instanceof Level lvl) {
                 popResource(lvl, pos, new ItemStack(Items.BOWL, 1));
             }
-            level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+            level.playSound(null, pos, SoundEvents.WOOD.breakSound().get(), SoundSource.PLAYERS, 0.8F, 0.8F);
             level.destroyBlock(pos, true);
             return InteractionResult.SUCCESS;
         }

@@ -1,7 +1,7 @@
 package com.baisylia.culturaldelights.integration.rrv.recipe;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.baisylia.culturaldelights.integration.rrv.type.AbstractOvenClientRecipeType;
 import com.baisylia.culturaldelights.integration.rrv.type.OvenShapedClientRecipeType;
@@ -30,15 +30,19 @@ public class OvenShapedClientRecipe extends AbstractOvenClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext builder) {
+    public void addSlots(SlotPlacementDefinition builder) {
+        int start = 3;
         int index = 0;
+
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                builder.bindSlot(index, SlotContent.of(ingredients.get(index)));
+                builder.addItemSlot(start + x * 18, start + y * 18)
+                        .bindSlot(ingredients.get(index));
                 index++;
             }
         }
-        builder.bindSlot(9, result);
+
+        builder.addItemSlot(97, 21).bindSlot(result);
     }
 
     @Override

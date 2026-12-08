@@ -78,7 +78,7 @@ public class ModEvents {
 
             if (!level.isClientSide() && tilt != Tilt.NONE) {
                 BeanstalkLeafBlock.resetTilt(state, level, pos);
-                level.playSound(null, pos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 1.4F);
+                level.playSound(null, pos, SoundEvents.SLIME_BLOCK.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.4F);
                 if (level instanceof ServerLevel serverLevel) {
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 6, 0.25, 0.1, 0.25, 0.02);
                 }

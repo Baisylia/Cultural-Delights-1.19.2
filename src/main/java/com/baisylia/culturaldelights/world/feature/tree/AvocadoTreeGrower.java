@@ -8,7 +8,6 @@ import java.util.Optional;
 
 public class AvocadoTreeGrower {
     public static final TreeGrower AVOCADO_TREE_GROWER = new TreeGrower(
-            "culturaldelights:avocado",
             WeightedList.of(ModConfiguredFeatures.AVOCADO_TREE_KEY),
             WeightedList.of(),
             WeightedList.of(),
