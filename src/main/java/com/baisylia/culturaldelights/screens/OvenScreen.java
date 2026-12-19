@@ -36,7 +36,7 @@ public class OvenScreen extends AbstractContainerScreen<OvenMenu> {
         super.render(guiGraphics, mouseX, mouseY, delta);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
         if (this.isHovering(93, 55, 17, 15, mouseX, mouseY)) {
-            String key = "container.culturaldelights.oven." + (this.menu.isFueled() ? "heated" : "not_heated");
+            String key = "container.culturaldelights.oven." + (this.menu.isFueled() ? "heated" : this.menu.worksWithoutHeatSource() ? "not_lit" : "not_heated");
             guiGraphics.renderTooltip(this.font, Component.translatable(key), mouseX, mouseY);
         }
     }

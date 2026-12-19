@@ -1,5 +1,6 @@
 package com.baisylia.culturaldelights.block.custom;
 
+import com.baisylia.culturaldelights.Configuration;
 import com.baisylia.culturaldelights.block.entity.ModBlockEntities;
 import com.baisylia.culturaldelights.block.entity.custom.OvenBlockEntity;
 import com.baisylia.culturaldelights.sound.ModSounds;
@@ -7,12 +8,16 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.FireChargeItem;
+import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -30,7 +35,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.Tags;
+
+import javax.annotation.Nullable;
 
 public class OvenBlock extends BaseEntityBlock {
     public static final MapCodec<OvenBlock> CODEC = simpleCodec(OvenBlock::new);
@@ -49,7 +60,7 @@ public class OvenBlock extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
-        return this.defaultBlockState().setValue(FACING, pContext.getHorizontalDirection().getOpposite()).setValue(LIT, false).setValue(OPEN, false);
+        return this.defaultBlockState().setValue(FACING, pContext.getHorizontalDirection().getOpposite()).setValue(LIT, Configuration.OVEN_WORKS_WITHOUT_HEAT_SOURCE.get()).setValue(OPEN, false);
     }
 
     @Override
@@ -89,6 +100,14 @@ public class OvenBlock extends BaseEntityBlock {
 
     @Override
     public ItemInteractionResult useItemOn(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult result) {
+        if (Configuration.OVEN_WORKS_WITHOUT_HEAT_SOURCE.get()) {
+            ItemInteractionResult lightResult = state.getValue(LIT)
+                    ? tryToExtinguish(heldStack, state, level, pos, player, hand)
+                    : tryToIgnite(heldStack, state, level, pos, player, hand);
+            if (lightResult != null) {
+                return lightResult;
+            }
+        }
         if (!level.isClientSide) {
             BlockEntity tileEntity = level.getBlockEntity(pos);
             if (tileEntity instanceof OvenBlockEntity) {
@@ -97,6 +116,49 @@ public class OvenBlock extends BaseEntityBlock {
             return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.SUCCESS;
+    }
+
+    @Nullable
+    private ItemInteractionResult tryToIgnite(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        if (heldStack.getItem() instanceof FlintAndSteelItem) {
+            level.playSound(player, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.random.nextFloat() * 0.4F + 0.8F);
+            setLit(player, level, pos, state, true);
+            heldStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (heldStack.getItem() instanceof FireChargeItem) {
+            level.playSound(player, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, (level.random.nextFloat() - level.random.nextFloat()) * 0.2F + 1.0F);
+            setLit(player, level, pos, state, true);
+            heldStack.consume(1, player);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return null;
+    }
+
+    @Nullable
+    private ItemInteractionResult tryToExtinguish(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        if (heldStack.canPerformAction(ItemAbilities.SHOVEL_DIG)) {
+            level.levelEvent(player, LevelEvent.SOUND_EXTINGUISH_FIRE, pos, 0);
+            setLit(player, level, pos, state, false);
+            heldStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (heldStack.is(Tags.Items.BUCKETS_WATER)) {
+            level.playSound(player, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            setLit(player, level, pos, state, false);
+            if (!player.getAbilities().instabuild) {
+                player.setItemInHand(hand, heldStack.getCraftingRemainingItem());
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return null;
+    }
+
+    private static void setLit(Player player, Level level, BlockPos pos, BlockState state, boolean lit) {
+        if (!level.isClientSide) {
+            level.setBlock(pos, state.setValue(LIT, lit), Block.UPDATE_ALL_IMMEDIATE);
+            level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+        }
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.baisylia.culturaldelights.block.entity.custom;
 
+import com.baisylia.culturaldelights.Configuration;
 import com.baisylia.culturaldelights.block.custom.OvenBlock;
 import com.baisylia.culturaldelights.block.entity.ModBlockEntities;
 import com.baisylia.culturaldelights.recipes.ModRecipes;
@@ -63,6 +64,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider {
                     case 0 -> OvenBlockEntity.this.progress;
                     case 1 -> OvenBlockEntity.this.maxProgress;
                     case 2 -> OvenBlockEntity.this.litTime;
+                    case 3 -> Configuration.OVEN_WORKS_WITHOUT_HEAT_SOURCE.get() ? 1 : 0;
                     default -> 0;
                 };
             }
@@ -76,7 +78,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider {
             }
 
             public int getCount() {
-                return 3;
+                return 4;
             }
         };
         this.openersCounter = new ContainerOpenersCounter() {
@@ -221,6 +223,9 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     static boolean isFueled(OvenBlockEntity entity, BlockPos pos, Level level) {
+        if (Configuration.OVEN_WORKS_WITHOUT_HEAT_SOURCE.get()) {
+            return entity.getBlockState().getValue(LIT);
+        }
         BlockState stateBelow = level.getBlockState(pos.below());
         if (stateBelow.hasProperty(BlockStateProperties.LIT) ? stateBelow.getValue(BlockStateProperties.LIT) : true) {
             if (stateBelow.is(ModTags.Blocks.HEAT_SOURCES) || stateBelow.is(ModTags.Blocks.HEAT_CONDUCTORS)) {

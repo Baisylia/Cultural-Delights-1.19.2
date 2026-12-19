@@ -227,6 +227,7 @@
 
   "container.culturaldelights.oven.heated": "Heated",
   "container.culturaldelights.oven.not_heated": "Needs heat from below",
+  "container.culturaldelights.oven.not_lit": "Light with Flint and Steel",
 
   "advancement.culturaldelights.salt.title": "Why So Salty?!",
   "advancement.culturaldelights.salt.description": "Set up a renewable Salt Spike farm with Water, a Salt Block, and Pointed Dripstone",

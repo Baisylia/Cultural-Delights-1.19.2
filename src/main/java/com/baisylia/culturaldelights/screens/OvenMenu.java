@@ -21,7 +21,7 @@ public class OvenMenu extends AbstractContainerMenu {
     private final ContainerData data;
 
     public OvenMenu(int pContainerId, Inventory inv, FriendlyByteBuf extraData) {
-        this(pContainerId, inv, inv.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(3));
+        this(pContainerId, inv, inv.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(4));
     }
 
     public OvenMenu(int pContainerId, Inventory inv, BlockEntity entity, ContainerData data) {
@@ -55,6 +55,10 @@ public class OvenMenu extends AbstractContainerMenu {
 
     public boolean isFueled() {
         return blockEntity.getBlockState().getValue(BlockStateProperties.LIT);
+    }
+
+    public boolean worksWithoutHeatSource() {
+        return data.get(3) != 0;
     }
 
     public int getScaledProgress() {
